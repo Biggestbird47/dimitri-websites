@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimitri — Websites for businesses in Georgia</title>
+<meta name="description" content="I design and build websites for businesses in Georgia. Georgian, English and French. You see a working draft before you pay.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dimitri — Websites for businesses in Georgia">
+<meta property="og:description" content="Design and build in 5 days. Georgian, English and French. You see a working draft before you pay.">
+<!-- After deploying, replace with the full address, e.g. https://dimitri.netlify.app/img/og.png -->
+<meta property="og:image" content="https://webmakingportfolio.netlify.app/img/og.png">
+<meta property="og:url" content="https://webmakingportfolio.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,600;112,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Georgian:wdth,wght@100,400;100,500;100,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F3F5;      /* drafting paper, cool */
+  --ink:#0E1430;        /* blue-black */
+  --blue:#1F3FAE;       /* blueprint cobalt */
+  --line:#E9EDFA;       /* white linework on blue */
+  --graphite:#5B6275;   /* secondary text */
+  --rule:#D3D8E2;       /* hairlines on paper */
+
+  --display:"Archivo","Noto Sans Georgian",system-ui,sans-serif;
+  --body:"Instrument Sans","Noto Sans Georgian",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","Noto Sans Georgian",ui-monospace,monospace;
+
+  --max:1240px;
+  --gut:clamp(20px,4vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.blue :focus-visible{outline-color:var(--line)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em;line-height:1.5}
+
+/* ---------- top meta row ---------- */
+.meta{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:22px 0;border-bottom:1px solid var(--rule)}
+.meta-left{display:flex;gap:28px;flex-wrap:wrap;color:var(--graphite)}
+.meta-left b{color:var(--ink);font-weight:500}
+.meta-right{display:flex;gap:14px;align-items:center}
+.lang{display:flex;gap:2px}
+.lang button{font:inherit;font-family:var(--mono);font-size:12px;background:none;border:0;color:var(--graphite);padding:6px 8px;cursor:pointer;border-radius:2px}
+.lang button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.lang button:hover{color:var(--ink)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--body);font-weight:500;font-size:16px;padding:14px 22px;border-radius:2px;background:var(--blue);color:#fff;transition:background .2s}
+.btn:hover{background:#18338f}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+.btn.small{padding:9px 14px;font-size:14px}
+.arrow{font-family:var(--mono)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(48px,8vw,96px) 0 clamp(56px,8vw,100px)}
+.drawing{position:relative;padding-top:56px}
+.dim{position:absolute;left:0;right:0;top:0;height:40px;color:var(--blue)}
+.dim svg{width:100%;height:100%;overflow:visible}
+.dim .label{position:absolute;left:50%;top:6px;transform:translateX(-50%);background:var(--paper);padding:0 12px;color:var(--blue);white-space:nowrap}
+.wordmark{font-family:"Archivo",sans-serif;font-weight:600;font-stretch:100%;font-size:clamp(72px,30vw,420px);line-height:.8;letter-spacing:-.055em;margin-left:-.045em;color:var(--ink);white-space:nowrap;display:inline-block}
+.drawing{overflow:hidden}
+.callouts{display:flex;justify-content:space-between;gap:16px;margin-top:22px;color:var(--graphite)}
+.callouts span:last-child{white-space:nowrap}
+.hero-body{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,6vw,96px);margin-top:clamp(40px,6vw,72px);align-items:end}
+.hero-body h1{font-family:var(--display);font-weight:500;font-size:clamp(26px,3.1vw,40px);line-height:1.15;letter-spacing:-.02em;max-width:18ch}
+html[lang="ka"] .hero-body h1{letter-spacing:0;max-width:22ch;font-size:clamp(24px,2.7vw,34px)}
+.hero-side p{color:var(--graphite);margin-bottom:24px;max-width:46ch}
+.hero-side .actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- section heads ---------- */
+section{padding:clamp(64px,9vw,120px) 0}
+.head{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:baseline;padding-bottom:28px;margin-bottom:clamp(32px,4vw,56px);border-bottom:1px solid var(--rule)}
+.head h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,4.4vw,58px);line-height:1;letter-spacing:-.035em}
+html[lang="ka"] .head h2{letter-spacing:-.01em;font-size:clamp(28px,3.6vw,46px)}
+.head p{color:var(--graphite);max-width:52ch;justify-self:end}
+
+/* ---------- work: drawing sheets ---------- */
+.sheets{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+.sheet{background:#fff;border:1px solid var(--rule);padding:14px;position:relative}
+.sheet .frame{position:relative;overflow:hidden;border:1px solid var(--rule);aspect-ratio:16/10;background:var(--paper)}
+.sheet .frame img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sheet:hover .frame img{transform:scale(1.025)}
+/* corner registration ticks */
+.sheet::before,.sheet::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--blue);border-style:solid;pointer-events:none}
+.sheet::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.sheet::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.titleblock{display:grid;grid-template-columns:1.1fr 1.4fr .9fr;border:1px solid var(--rule);border-top:0}
+.titleblock > div{padding:10px 12px;border-right:1px solid var(--rule)}
+.titleblock > div:last-child{border-right:0}
+.titleblock .k{color:var(--graphite);display:block;margin-bottom:2px}
+.titleblock .v{font-family:var(--body);font-size:14px;line-height:1.4;color:var(--ink)}
+.titleblock .name{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.titleblock .name b{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.02em}
+.titleblock .name .mono{color:var(--graphite)}
+
+/* ---------- process: the blueprint sheet ---------- */
+.blue{background-color:var(--blue);color:var(--line);
+  background-image:
+    linear-gradient(rgba(233,237,250,.16) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(233,237,250,.16) 1px,transparent 1px),
+    linear-gradient(rgba(233,237,250,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(233,237,250,.06) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  background-position:-1px -1px}
+.blue .head{border-color:rgba(233,237,250,.35)}
+.blue .head p{color:rgba(233,237,250,.78)}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.timeline .axis{grid-column:1/-1;position:relative;height:44px;margin-bottom:28px}
+.timeline .axis svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.step{padding-right:clamp(16px,3vw,48px)}
+.step .day{display:block;margin-bottom:14px;color:var(--line);opacity:.85}
+.step h3{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.2;margin-bottom:10px;color:#fff}
+html[lang="ka"] .step h3{letter-spacing:0}
+.step p{color:rgba(233,237,250,.82);font-size:16px;max-width:34ch}
+
+/* ---------- pricing: schedule ---------- */
+.schedule{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:2.2fr 3fr 1.2fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--rule);align-items:start}
+.row h3{font-family:var(--display);font-weight:600;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.025em;line-height:1.1}
+.row h3 small{display:block;font-family:var(--body);font-weight:400;font-size:15px;letter-spacing:0;color:var(--graphite);margin-top:6px}
+.row ul{list-style:none;display:grid;gap:6px}
+.row li{padding-left:22px;position:relative;font-size:15.5px}
+.row li::before{content:"";position:absolute;left:0;top:.75em;width:12px;height:1px;background:var(--blue)}
+.row .price{text-align:right}
+.row .price b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(28px,3vw,38px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.row .price .mono{color:var(--graphite)}
+.row .tag{display:inline-block;vertical-align:middle;margin-left:12px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.04em;color:var(--blue);border:1px solid var(--blue);padding:2px 8px;border-radius:2px}
+.terms{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:22px;color:var(--graphite)}
+
+/* ---------- faq ---------- */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,5vw,72px)}
+.faq details{border-bottom:1px solid var(--rule);padding:20px 0}
+.faq summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--blue)}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--graphite);margin-top:10px;font-size:16px;max-width:52ch}
+
+/* ---------- contact ---------- */
+.contact{padding-bottom:40px}
+.contact .big{font-family:var(--display);font-weight:600;font-size:clamp(48px,9vw,128px);line-height:.92;letter-spacing:-.05em;max-width:12ch}
+html[lang="ka"] .contact .big{letter-spacing:-.02em;font-size:clamp(40px,6.6vw,92px)}
+.contact .big em{font-style:normal;color:var(--blue)}
+.contact-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;margin-top:48px;padding-top:28px;border-top:1px solid var(--rule);align-items:end}
+.contact-grid p{color:var(--graphite);max-width:44ch}
+.phone{font-family:var(--display);font-weight:500;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;text-decoration:none;display:inline-block;border-bottom:1px solid var(--blue);padding-bottom:2px;margin-bottom:16px}
+.phone:hover{color:var(--blue)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 0 40px;margin-top:64px;border-top:1px solid var(--rule);color:var(--graphite)}
+
+/* ---------- floating contact ---------- */
+.float{position:fixed;right:18px;bottom:84px;z-index:20;font-family:var(--mono);font-size:13px;background:var(--ink);color:var(--paper);text-decoration:none;padding:12px 16px;border-radius:2px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(14,20,48,.18);opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none}
+.float.show{opacity:1;transform:none;pointer-events:auto}
+.float i{width:7px;height:7px;border-radius:50%;background:#3ddc84;display:inline-block}
+
+/* ---------- motion ---------- */
+.draw path,.draw line{stroke-dasharray:var(--len,1400);stroke-dashoffset:var(--len,1400);animation:draw 1.4s cubic-bezier(.6,0,.2,1) .25s forwards}
+.draw .late{animation-delay:1.1s;animation-duration:.6s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fade{opacity:0;animation:fade .9s ease .9s forwards}
+@keyframes fade{to{opacity:1}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .draw path,.draw line{animation:none;stroke-dashoffset:0}
+  .fade{animation:none;opacity:1}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero-body,.head,.contact-grid{grid-template-columns:1fr}
+  .head p{justify-self:start}
+  .sheets{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr auto}
+  .row ul{grid-column:1/-1;grid-row:2}
+  .faq{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .meta-left .hide-s{display:none}
+  .meta-right .btn{display:none}
+  .timeline{grid-template-columns:1fr;gap:36px}
+  .timeline .axis{display:none}
+  .step .day{border-top:1px solid rgba(233,237,250,.4);padding-top:12px}
+  .titleblock{grid-template-columns:1fr 1fr}
+  .titleblock > div:nth-child(3){border-right:0}
+  .titleblock > div:nth-child(4){grid-column:1/-1;border-top:1px solid var(--rule);border-right:0}
+  .dim .label{font-size:10.5px}
+  .callouts .hide-s{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="meta mono">
+    <div class="meta-left">
+      <b>Dimitri</b>
+      <span data-k="role">Web design &amp; development</span>
+      <span class="hide-s" data-k="city">Tbilisi, Georgia</span>
+    </div>
+    <div class="meta-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="ka" aria-pressed="false">ქარ</button>
+        <button data-lang="en" aria-pressed="true">EN</button>
+        <button data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <a class="btn small wa" href="#" data-k="cta_short">Message me</a>
+    </div>
+  </header>
+</div>
+
+<main>
+  <!-- HERO: the name, drawn and dimensioned -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="drawing">
+        <div class="dim" aria-hidden="true">
+          <svg class="draw" viewBox="0 0 1000 40" preserveAspectRatio="none">
+            <line x1="1" y1="4" x2="1" y2="36" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke" style="--len:40"/>
+            <line x1="999" y1="4" x2="999" y2="36" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke" style="--len:40"/>
+            <line x1="1" y1="20" x2="999" y2="20" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" style="--len:1000"/>
+            <path class="late" d="M1 20 L12 15 M1 20 L12 25 M999 20 L988 15 M999 20 L988 25" stroke="currentColor" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" style="--len:60"/>
+          </svg>
+          <span class="label mono fade" data-k="dim">5 days · from first call to a live website</span>
+        </div>
+        <div class="wordmark" aria-hidden="true">Dimitri</div>
+        <div class="callouts mono fade" aria-hidden="true">
+          <span data-k="call1">Websites for businesses in Georgia</span>
+          <span class="hide-s">41.69° N · 44.80° E</span>
+          <span>KA · EN · FR</span>
+        </div>
+      </div>
+
+      <div class="hero-body">
+        <h1 id="h1" data-k="h1">I design and build websites for businesses in Georgia.</h1>
+        <div class="hero-side">
+          <p data-k="lead">Guesthouses, wineries, restaurants and studios. In Georgian, English and French, made to bring customers straight to your WhatsApp or booking. You see a working draft before you pay anything.</p>
+          <div class="actions">
+            <a class="btn wa" href="#"><span data-k="cta">Ask for a free draft</span> <span class="arrow">→</span></a>
+            <a class="btn line" href="#work" data-k="see_work">See the work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="work-h" data-k="work_h">Work</h2>
+        <p data-k="work_p">Four projects built in 2026, from a one-page shop to a full management system.</p>
+      </div>
+      <div class="sheets">
+        <!-- When a project is live: wrap .frame in <a href="LIVE-LINK" target="_blank"> -->
+        <article class="sheet reveal">
+          <div class="frame"><img src="img/wine-factory.png" alt="Wine Factory №1 website homepage" loading="lazy"></div>
+          <div class="titleblock mono">
+            <div class="name"><b>Wine Factory №1</b><span>1 / 4</span></div>
+            <div><span class="k" data-k="k_client">Client</span><span class="v" data-k="c1">Wine factory since 1896, Tbilisi</span></div>
+            <div><span class="k" data-k="k_scope">Scope</span><span class="v" data-k="s1">Venues, events, table booking</span></div>
+            <div><span class="k" data-k="k_built">Built with</span><span class="v">HTML · CSS · JS</span></div>
+          </div>
+        </article>
+        <article class="sheet reveal">
+          <div class="frame"><img src="img/mzistvali.png" alt="Mzis Tvali winery website homepage" loading="lazy"></div>
+          <div class="titleblock mono">
+            <div class="name"><b>Mzis Tvali</b><span>2 / 4</span></div>
+            <div><span class="k" data-k="k_client">Client</span><span class="v" data-k="c2">Natural wine estate, Kakheti</span></div>
+            <div><span class="k" data-k="k_scope">Scope</span><span class="v" data-k="s2">Wine catalogue, venue map, Instagram strategy</span></div>
+            <div><span class="k" data-k="k_built">Built with</span><span class="v">Next.js</span></div>
+          </div>
+        </article>
+        <article class="sheet reveal">
+          <div class="frame"><img src="img/mzeura.png" alt="MZEURA thrift store website homepage" loading="lazy"></div>
+          <div class="titleblock mono">
+            <div class="name"><b>MZEURA</b><span>3 / 4</span></div>
+            <div><span class="k" data-k="k_client">Client</span><span class="v" data-k="c3">Vintage thrift store</span></div>
+            <div><span class="k" data-k="k_scope">Scope</span><span class="v" data-k="s3">Online catalogue, buy through Instagram</span></div>
+            <div><span class="k" data-k="k_built">Built with</span><span class="v">Next.js · KA / EN</span></div>
+          </div>
+        </article>
+        <article class="sheet reveal">
+          <div class="frame"><img src="img/haraki.png" alt="Haraki Theatre management system sign-in screen" loading="lazy"></div>
+          <div class="titleblock mono">
+            <div class="name"><b data-k="h4">Haraki Theatre</b><span>4 / 4</span></div>
+            <div><span class="k" data-k="k_client">Client</span><span class="v" data-k="c4">Theatre, Tbilisi</span></div>
+            <div><span class="k" data-k="k_scope">Scope</span><span class="v" data-k="s4">Inventory and order system with staff accounts</span></div>
+            <div><span class="k" data-k="k_built">Built with</span><span class="v">Next.js · Supabase</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS: the blueprint -->
+  <section class="blue" id="process" aria-labelledby="proc-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="proc-h" data-k="proc_h">How it works</h2>
+        <p data-k="proc_p">Five days, three steps. You don't pay until you've seen your website working on your own phone.</p>
+      </div>
+      <div class="timeline">
+        <div class="axis" aria-hidden="true">
+          <svg viewBox="0 0 1000 44" preserveAspectRatio="none">
+            <line x1="0" y1="22" x2="1000" y2="22" stroke="#E9EDFA" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <line x1="1" y1="10" x2="1" y2="34" stroke="#E9EDFA" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+            <line x1="333" y1="10" x2="333" y2="34" stroke="#E9EDFA" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+            <line x1="666" y1="10" x2="666" y2="34" stroke="#E9EDFA" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+            <line x1="999" y1="10" x2="999" y2="34" stroke="#E9EDFA" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+            <path d="M999 22 L988 17 M999 22 L988 27" stroke="#E9EDFA" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+        <div class="step reveal">
+          <span class="day mono" data-k="d1">Day 0</span>
+          <h3 data-k="t1">A 10-minute call</h3>
+          <p data-k="p1">You tell me what you need. I gather photos and details from your Instagram and Google Maps, so you don't have to prepare anything.</p>
+        </div>
+        <div class="step reveal">
+          <span class="day mono" data-k="d2">Day 2</span>
+          <h3 data-k="t2">A free working draft</h3>
+          <p data-k="p2">I send you a link to open on your phone. If you don't like it, that's the end of it, and you owe nothing.</p>
+        </div>
+        <div class="step reveal">
+          <span class="day mono" data-k="d3">Day 5</span>
+          <h3 data-k="t3">Your website goes live</h3>
+          <p data-k="p3">Half upfront once you approve the draft. I finish it, you check it, you pay the rest, and it's online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="prices" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="price-h" data-k="price_h">Prices</h2>
+        <p data-k="price_p">One payment, in lari. Domain and hosting are included in Business and Pro.</p>
+      </div>
+      <div class="schedule">
+        <div class="row reveal">
+          <h3><span data-k="r1">Start</span><small data-k="r1s">A one-page website</small></h3>
+          <ul>
+            <li data-k="f1">Designed for phones first</li>
+            <li data-k="f2">Georgian and English</li>
+            <li data-k="f3">WhatsApp and call buttons</li>
+            <li data-k="f4">Map, address and opening hours</li>
+          </ul>
+          <div class="price"><b>700 ₾</b><span class="mono" data-k="once">one payment</span></div>
+        </div>
+        <div class="row featured reveal">
+          <h3><span data-k="r2">Business</span><span class="tag" data-k="tag">Most chosen</span><small data-k="r2s">A full website, 4–6 pages</small></h3>
+          <ul>
+            <li data-k="f5">Everything in Start</li>
+            <li data-k="f6">Rooms, menu, services or gallery</li>
+            <li data-k="f7">Booking or enquiry form</li>
+            <li data-k="f8">Google Business profile set up properly</li>
+            <li data-k="f9">Domain and hosting for one year</li>
+          </ul>
+          <div class="price"><b>1,500 ₾</b><span class="mono" data-k="once">one payment</span></div>
+        </div>
+        <div class="row reveal">
+          <h3><span data-k="r3">Pro</span><small data-k="r3s">For tourism and sales</small></h3>
+          <ul>
+            <li data-k="f10">Everything in Business</li>
+            <li data-k="f11">Georgian, English and French</li>
+            <li data-k="f12">Online booking calendar</li>
+            <li data-k="f13">Search basics, so Google can find you</li>
+            <li data-k="f14">10 Instagram post designs</li>
+          </ul>
+          <div class="price"><b>2,500 ₾</b><span class="mono" data-k="once">one payment</span></div>
+        </div>
+      </div>
+      <div class="terms mono">
+        <span data-k="maint">Care plan: 80 ₾ a month for edits, updates and hosting</span>
+        <span data-k="pay">50% upfront · 50% on launch</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section aria-labelledby="faq-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="faq-h" data-k="faq_h">Questions</h2>
+        <p></p>
+      </div>
+      <div class="faq">
+        <details><summary data-k="q1">I already have Instagram. Why a website?</summary><p data-k="a1">Tourists search on Google, not Instagram. A website gets you onto Google Maps and search results, and explains everything to visitors in their own language.</p></details>
+        <details><summary data-k="q2">I don't have photos or texts.</summary><p data-k="a2">That's fine. I use what's already on your Instagram and Google Maps, and I write the texts in every language myself.</p></details>
+        <details><summary data-k="q3">What if I don't like the draft?</summary><p data-k="a3">Then you pay nothing. The first payment only happens after you've seen the draft and said yes.</p></details>
+        <details><summary data-k="q4">Can I change things later?</summary><p data-k="a4">Yes. With the care plan I make changes within 24 hours, or I can show you how to do simple edits yourself.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h" class="big" data-k-html="big">Let's draw up <em>yours.</em></h2>
+      <div class="contact-grid">
+        <p data-k="contact_p">Send me the name of your business. Within 48 hours you'll get a free draft of your website, no strings attached.</p>
+        <div>
+          <a class="phone wa" href="#">+995 577 02 24 17</a><br>
+          <a class="btn wa" href="#"><span data-k="cta_wa">Write on WhatsApp</span> <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer class="mono">
+      <span>© 2026 Dimitri · <span data-k="city">Tbilisi, Georgia</span></span>
+      <span data-k="langs">Georgian · English · French</span>
+    </footer>
+  </div>
+</main>
+
+<a class="float wa" href="#" aria-label="WhatsApp"><i></i><span data-k="float">WhatsApp</span></a>
+
+<script>
+const WHATSAPP = "995577022417";
+
+const T = {
+en:{
+  role:"Web design & development", city:"Tbilisi, Georgia", cta_short:"Message me",
+  dim:"5 days · from first call to a live website", call1:"Websites for businesses in Georgia",
+  h1:"I design and build websites for businesses in Georgia.",
+  lead:"Guesthouses, wineries, restaurants and studios. In Georgian, English and French, made to bring customers straight to your WhatsApp or booking. You see a working draft before you pay anything.",
+  cta:"Ask for a free draft", see_work:"See the work",
+  work_h:"Work", work_p:"Four projects built in 2026, from a one-page shop to a full management system.",
+  k_client:"Client", k_scope:"Scope", k_built:"Built with",
+  c1:"Wine factory since 1896, Tbilisi", s1:"Venues, events, table booking",
+  c2:"Natural wine estate, Kakheti", s2:"Wine catalogue, venue map, Instagram strategy",
+  c3:"Vintage thrift store", s3:"Online catalogue, buy through Instagram",
+  h4:"Haraki Theatre", c4:"Theatre, Tbilisi", s4:"Inventory and order system with staff accounts",
+  proc_h:"How it works", proc_p:"Five days, three steps. You don't pay until you've seen your website working on your own phone.",
+  d1:"Day 0", t1:"A 10-minute call", p1:"You tell me what you need. I gather photos and details from your Instagram and Google Maps, so you don't have to prepare anything.",
+  d2:"Day 2", t2:"A free working draft", p2:"I send you a link to open on your phone. If you don't like it, that's the end of it, and you owe nothing.",
+  d3:"Day 5", t3:"Your website goes live", p3:"Half upfront once you approve the draft. I finish it, you check it, you pay the rest, and it's online.",
+  price_h:"Prices", price_p:"One payment, in lari. Domain and hosting are included in Business and Pro.",
+  r1:"Start", r1s:"A one-page website", f1:"Designed for phones first", f2:"Georgian and English", f3:"WhatsApp and call buttons", f4:"Map, address and opening hours",
+  r2:"Business", r2s:"A full website, 4–6 pages", f5:"Everything in Start", f6:"Rooms, menu, services or gallery", f7:"Booking or enquiry form", f8:"Google Business profile set up properly", f9:"Domain and hosting for one year",
+  r3:"Pro", r3s:"For tourism and sales", f10:"Everything in Business", f11:"Georgian, English and French", f12:"Online booking calendar", f13:"Search basics, so Google can find you", f14:"10 Instagram post designs",
+  once:"one payment", tag:"Most chosen",
+  maint:"Care plan: 80 ₾ a month for edits, updates and hosting", pay:"50% upfront · 50% on launch",
+  faq_h:"Questions",
+  q1:"I already have Instagram. Why a website?", a1:"Tourists search on Google, not Instagram. A website gets you onto Google Maps and search results, and explains everything to visitors in their own language.",
+  q2:"I don't have photos or texts.", a2:"That's fine. I use what's already on your Instagram and Google Maps, and I write the texts in every language myself.",
+  q3:"What if I don't like the draft?", a3:"Then you pay nothing. The first payment only happens after you've seen the draft and said yes.",
+  q4:"Can I change things later?", a4:"Yes. With the care plan I make changes within 24 hours, or I can show you how to do simple edits yourself.",
+  big:"Let's draw up <em>yours.</em>",
+  contact_p:"Send me the name of your business. Within 48 hours you'll get a free draft of your website, no strings attached.",
+  cta_wa:"Write on WhatsApp", langs:"Georgian · English · French", float:"WhatsApp",
+  wa:"Hi Dimitri! I'd like a free website draft for my business: "
+},
+ka:{
+  role:"ვებდიზაინი და დეველოპმენტი",
+  city:"თბილისი, საქართველო",
+  cta_short:"მომწერეთ",
+  dim:"5 დღე · პირველი ზარიდან მზა ვებსაიტამდე",
+  call1:"ვებსაიტები ბიზნესისთვის საქართველოში",
+  h1:"ვქმნი და ვამზადებ ვებსაიტებს ქართული ბიზნესისთვის.",
+  lead:"საოჯახო სასტუმროებისთვის, მარნებისთვის, რესტორნებისა და სტუდიებისთვის. ქართულ, ინგლისურ და ფრანგულ ენებზე — შექმნილი იმისთვის, რომ მომხმარებელი პირდაპირ თქვენს WhatsApp-ში ან ჯავშანზე გადმოვიდეს. სამუშაო ვერსიას ნახავთ მანამდე, სანამ რამეს გადაიხდით.",
+  cta:"მოითხოვეთ უფასო მონახაზი",
+  see_work:"ნამუშევრების ნახვა",
+  work_h:"ნამუშევრები",
+  work_p:"2026 წელს შექმნილი ოთხი პროექტი — ერთგვერდიანი მაღაზიიდან მართვის სრულ სისტემამდე.",
+  k_client:"დამკვეთი",
+  k_scope:"სამუშაოს მოცულობა",
+  k_built:"ტექნოლოგიები",
+  c1:"ღვინის ქარხანა 1896 წლიდან, თბილისი",
+  s1:"სივრცეები, ღონისძიებები, მაგიდის დაჯავშნა",
+  c2:"ბუნებრივი ღვინის მარანი, კახეთი",
+  s2:"ღვინის კატალოგი, ტერიტორიის რუკა, Instagram სტრატეგია",
+  c3:"ვინტაჟური ტანსაცმლის მაღაზია",
+  s3:"ონლაინ კატალოგი, შეძენა Instagram-ით",
+  h4:"თეატრი ჰარაკი",
+  c4:"თეატრი, თბილისი",
+  s4:"ინვენტარისა და შეკვეთების სისტემა თანამშრომელთა ანგარიშებით",
+  proc_h:"როგორ ვმუშაობ",
+  proc_p:"ხუთი დღე, სამი ნაბიჯი. არაფერს იხდით, სანამ საკუთარ ტელეფონში არ ნახავთ გამართულად მომუშავე ვებსაიტს.",
+  d1:"დღე 0",
+  t1:"10-წუთიანი ზარი",
+  p1:"მიყვებით, რა გჭირდებათ. ფოტოებსა და დეტალებს თავად ვაგროვებ თქვენი Instagram-იდან და Google Maps-იდან, ასე რომ წინასწარ არაფრის მომზადება არ მოგიწევთ.",
+  d2:"დღე 2",
+  t2:"უფასო სამუშაო მონახაზი",
+  p2:"გიგზავნით ბმულს, რომელსაც პირდაპირ ტელეფონში გახსნით. თუ არ მოგეწონებათ, ამით ვასრულებთ და არაფერი გექნებათ გადასახდელი.",
+  d3:"დღე 5",
+  t3:"თქვენი ვებსაიტი ეშვება",
+  p3:"მონახაზის მოწონების შემდეგ იხდით თანხის ნახევარს. ვასრულებ მუშაობას, ამოწმებთ, იხდით დარჩენილ ნაწილს და საიტი ინტერნეტში ეშვება.",
+  price_h:"ფასები",
+  price_p:"ერთჯერადი გადახდა, ლარში. დომენი და ჰოსტინგი შედის პაკეტებში Business და Pro.",
+  r1:"Start",
+  r1s:"ერთგვერდიანი ვებსაიტი",
+  f1:"მორგებული უპირველესად ტელეფონებზე",
+  f2:"ქართული და ინგლისური ენები",
+  f3:"WhatsApp-ისა და ზარის ღილაკები",
+  f4:"რუკა, მისამართი და სამუშაო საათები",
+  r2:"Business",
+  r2s:"სრული ვებსაიტი, 4–6 გვერდი",
+  f5:"ყველაფერი, რაც შედის Start-ში",
+  f6:"ნომრები, მენიუ, სერვისები ან გალერეა",
+  f7:"დაჯავშნის ან მოთხოვნის ფორმა",
+  f8:"Google Business პროფილის გამართული დაყენება",
+  f9:"დომენი და ჰოსტინგი ერთი წლით",
+  r3:"Pro",
+  r3s:"ტურიზმისა და გაყიდვებისთვის",
+  f10:"ყველაფერი, რაც შედის Business-ში",
+  f11:"ქართული, ინგლისური და ფრანგული ენები",
+  f12:"ონლაინ დაჯავშნის კალენდარი",
+  f13:"საბაზისო SEO ოპტიმიზაცია, რომ Google-მა გიპოვოთ",
+  f14:"Instagram პოსტის 10 დიზაინი",
+  once:"ერთჯერადი გადახდა",
+  tag:"ყველაზე მოთხოვნადი",
+  maint:"მოვლის პაკეტი: 80 ₾ თვეში — ცვლილებები, განახლებები და ჰოსტინგი",
+  pay:"50% წინასწარ · 50% გაშვებისას",
+  faq_h:"კითხვები",
+  q1:"Instagram უკვე მაქვს. რად მინდა ვებსაიტი?",
+  a1:"ტურისტები Google-ში ეძებენ და არა Instagram-ზე. ვებსაიტი გაჩენთ Google Maps-სა და საძიებო შედეგებში, ხოლო სტუმრებს ყველაფერს მათსავე ენაზე უხსნის.",
+  q2:"ფოტოები და ტექსტები არ მაქვს.",
+  a2:"პრობლემა არ არის. ვიყენებ იმ მასალას, რაც უკვე გაქვთ Instagram-სა და Google Maps-ზე, ტექსტებს კი ყველა ენაზე თავად ვწერ.",
+  q3:"რა ხდება, თუ მონახაზი არ მომეწონება?",
+  a3:"მაშინ არაფერს იხდით. პირველი გადახდა ხდება მხოლოდ მას შემდეგ, რაც მონახაზს ნახავთ და თანხმობას იტყვით.",
+  q4:"მოგვიანებით ცვლილებების შეტანას შევძლებ?",
+  a4:"დიახ. მოვლის პაკეტის ფარგლებში ცვლილებებს 24 საათში შევიტან, ან გასწავლით, როგორ შეცვალოთ მარტივი დეტალები თავად.",
+  big:"მოვამზადოთ <em>თქვენიც.</em>",
+  contact_p:"მომწერეთ თქვენი ბიზნესის სახელი. 48 საათში მიიღებთ ვებსაიტის უფასო მონახაზს, ყოველგვარი ვალდებულების გარეშე.",
+  cta_wa:"მომწერეთ WhatsApp-ში",
+  langs:"ქართული · ინგლისური · ფრანგული",
+  float:"WhatsApp",
+  wa:"გამარჯობა, დიმიტრი! მსურს უფასო ვებსაიტის მონახაზი ჩემი ბიზნესისთვის: "
+},
+fr:{
+  role:"Design et développement web", city:"Tbilissi, Géorgie", cta_short:"M'écrire",
+  dim:"5 jours · du premier appel au site en ligne", call1:"Sites web pour les entreprises en Géorgie",
+  h1:"Je conçois et développe des sites pour les entreprises en Géorgie.",
+  lead:"Maisons d'hôtes, caves, restaurants et studios. En géorgien, anglais et français, pensés pour amener vos clients directement sur WhatsApp ou vers la réservation. Vous voyez une version qui fonctionne avant de payer quoi que ce soit.",
+  cta:"Demander une maquette gratuite", see_work:"Voir les projets",
+  work_h:"Projets", work_p:"Quatre projets réalisés en 2026, d'une boutique d'une page à un système de gestion complet.",
+  k_client:"Client", k_scope:"Mission", k_built:"Technologie",
+  c1:"Usine à vin depuis 1896, Tbilissi", s1:"Lieux, événements, réservation de table",
+  c2:"Domaine de vin nature, Kakhétie", s2:"Catalogue des vins, carte des lieux, stratégie Instagram",
+  c3:"Friperie vintage", s3:"Catalogue en ligne, achat via Instagram",
+  h4:"Théâtre Haraki", c4:"Théâtre, Tbilissi", s4:"Gestion des stocks et des commandes, comptes pour l'équipe",
+  proc_h:"Comment ça marche", proc_p:"Cinq jours, trois étapes. Vous ne payez rien avant d'avoir vu votre site fonctionner sur votre propre téléphone.",
+  d1:"Jour 0", t1:"Un appel de 10 minutes", p1:"Vous me dites ce dont vous avez besoin. Je récupère photos et infos sur votre Instagram et Google Maps : rien à préparer.",
+  d2:"Jour 2", t2:"Une maquette gratuite", p2:"Je vous envoie un lien à ouvrir sur votre téléphone. Si elle ne vous plaît pas, on s'arrête là et vous ne devez rien.",
+  d3:"Jour 5", t3:"Votre site est en ligne", p3:"La moitié à la validation de la maquette. Je termine, vous vérifiez, vous réglez le solde, et c'est en ligne.",
+  price_h:"Tarifs", price_p:"Paiement unique, en lari. Nom de domaine et hébergement inclus dans Business et Pro.",
+  r1:"Start", r1s:"Un site d'une page", f1:"Pensé d'abord pour le mobile", f2:"Géorgien et anglais", f3:"Boutons WhatsApp et appel", f4:"Carte, adresse et horaires",
+  r2:"Business", r2s:"Un site complet, 4 à 6 pages", f5:"Tout ce qui est dans Start", f6:"Chambres, menu, services ou galerie", f7:"Formulaire de réservation ou de demande", f8:"Fiche Google Business bien configurée", f9:"Domaine et hébergement pour un an",
+  r3:"Pro", r3s:"Pour le tourisme et la vente", f10:"Tout ce qui est dans Business", f11:"Géorgien, anglais et français", f12:"Calendrier de réservation en ligne", f13:"Bases du référencement, pour que Google vous trouve", f14:"10 visuels de posts Instagram",
+  once:"paiement unique", tag:"Le plus choisi",
+  maint:"Maintenance : 80 ₾ par mois pour modifications, mises à jour et hébergement", pay:"50 % d'acompte · 50 % à la mise en ligne",
+  faq_h:"Questions",
+  q1:"J'ai déjà Instagram. Pourquoi un site ?", a1:"Les touristes cherchent sur Google, pas sur Instagram. Un site vous place sur Google Maps et dans les résultats, et explique tout aux visiteurs dans leur langue.",
+  q2:"Je n'ai ni photos ni textes.", a2:"Aucun problème. J'utilise ce qui existe déjà sur votre Instagram et Google Maps, et je rédige les textes moi-même dans chaque langue.",
+  q3:"Et si la maquette ne me plaît pas ?", a3:"Alors vous ne payez rien. Le premier paiement n'a lieu qu'après avoir vu la maquette et dit oui.",
+  q4:"Pourrai-je faire des changements plus tard ?", a4:"Oui. Avec la maintenance, je fais les modifications sous 24 h, ou je vous montre comment faire les plus simples vous-même.",
+  big:"Dessinons <em>le vôtre.</em>",
+  contact_p:"Envoyez-moi le nom de votre entreprise. Sous 48 h, vous recevez une maquette gratuite de votre site, sans engagement.",
+  cta_wa:"Écrire sur WhatsApp", langs:"Géorgien · Anglais · Français", float:"WhatsApp",
+  wa:"Bonjour Dimitri ! J'aimerais une maquette gratuite de site pour mon entreprise : "
+}};
+
+function setLang(l){
+  const d = T[l]; if(!d) return;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-k]").forEach(el=>{ const v=d[el.dataset.k]; if(v!==undefined) el.textContent=v; });
+  document.querySelectorAll("[data-k-html]").forEach(el=>{ const v=d[el.dataset.kHtml]; if(v!==undefined) el.innerHTML=v; });
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===l));
+  const href = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(d.wa);
+  document.querySelectorAll("a.wa").forEach(a=>{ a.href=href; a.target="_blank"; a.rel="noopener"; });
+  try{ localStorage.setItem("lang", l); }catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+// Language: ?lang=en in the link wins (use it on LinkedIn), then the last choice, then the browser language.
+const qp = new URLSearchParams(location.search).get("lang");
+let saved=null; try{ saved=localStorage.getItem("lang"); }catch(e){}
+const nav = (navigator.language||"").slice(0,2);
+setLang(T[qp] ? qp : T[saved] ? saved : (T[nav] ? nav : "en"));
+
+// Fit the name to the dimension line
+const wm=document.querySelector(".wordmark"), dr=document.querySelector(".drawing");
+function fit(){ wm.style.fontSize="100px"; const w=wm.getBoundingClientRect().width; wm.style.fontSize=(100*dr.clientWidth/w*0.995)+"px"; }
+fit(); if(document.fonts) document.fonts.ready.then(fit); addEventListener("resize",fit);
+
+// Reveal on scroll
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+// Floating button appears after the hero
+const fl = document.querySelector(".float");
+const heroObs = new IntersectionObserver(([e])=>fl.classList.toggle("show", !e.isIntersecting));
+heroObs.observe(document.querySelector(".hero"));
+</script>
+</body>
+</html>
